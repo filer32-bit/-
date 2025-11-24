@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Іван Сірко: Характеристика героя</title>
+    <!-- Підключення шрифтів для стилізації під старовину -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #8a1c1c;      /* Колір козацьких жупанів */
+            --primary-gold: #d4af37;     /* Золото */
+            --dark-text: #2b2b2b;
+            --paper-bg: #fdfbf7;         /* Колір пергаменту */
+            --accent-blue: #192a56;      /* Глибокий синій */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #ece5dd;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d6cdc1' fill-opacity='0.4'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' /%3E%3C/g%3E%3C/svg%3E");
+            color: var(--dark-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+
+        /* Орнамент "Вишиванка" зверху */
+        .ornament-strip {
+            height: 15px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--primary-red),
+                var(--primary-red) 10px,
+                var(--dark-text) 10px,
+                var(--dark-text) 20px,
+                var(--paper-bg) 20px,
+                var(--paper-bg) 30px
+            );
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            background-color: var(--paper-bg);
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            position: relative;
+            border: 1px solid #dcdcdc;
+            /* Анімація появи контейнера */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 1s ease-out forwards;
+        }
+
+        /* Декоративні кутики */
+        .container::before, .container::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--primary-red);
+            transition: all 0.5s ease;
+        }
+        .container::before { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+        .container::after { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+        h1, h2 {
+            font-family: 'Cormorant Garamond', serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-red);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary-gold);
+            display: inline-block;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        /* Цитата */
+        .intro-quote {
+            background: rgba(212, 175, 55, 0.15);
+            border-left: 4px solid var(--primary-red);
+            padding: 20px;
+            margin: 30px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #4a4a4a;
+            position: relative;
+        }
+        .intro-quote::before {
+            content: "«";
+            font-size: 4rem;
+            color: var(--primary-red);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        /* Таблиця */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        thead {
+            background-color: var(--primary-red);
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        th {
+            padding: 18px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-bottom: 4px solid var(--primary-gold);
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+
+        /* Стилізація стовпчиків */
+        td:first-child {
+            font-weight: bold;
+            color: var(--primary-red);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            width: 25%;
+        }
+        
+        /* Анімація рядків таблиці */
+        tbody tr {
+            background-color: white;
+            transition: all 0.3s ease;
+            cursor: default;
+            /* Для послідовної анімації появи */
+            opacity: 0;
+            animation: fadeInRow 0.8s forwards;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #fff8e1; /* Світло-золотий */
+            transform: translateX(10px); /* Ефект зсуву */
+            box-shadow: -4px 4px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary-red);
+        }
+
+        /* Затримка анімації для кожного рядка */
+        tbody tr:nth-child(1) { animation-delay: 0.2s; }
+        tbody tr:nth-child(2) { animation-delay: 0.3s; }
+        tbody tr:nth-child(3) { animation-delay: 0.4s; }
+        tbody tr:nth-child(4) { animation-delay: 0.5s; }
+        tbody tr:nth-child(5) { animation-delay: 0.6s; }
+        tbody tr:nth-child(6) { animation-delay: 0.7s; }
+
+        .analysis-tag {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            border-radius: 3px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        /* Анімації Keyframes */
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRow {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Мобільна адаптація */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            h1 { font-size: 2.2rem; }
+            .container::before, .container::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ornament-strip"></div>
+
+    <div class="container">
+        <header>
+            <h1>Іван Сірко</h1>
+            <div class="subtitle">Кошовий отаман, характерник, легенда Запорозької Січі</div>
+            
+            <p>Аналітична характеристика образу історичного діяча, створена на основі історичних фактів, народних дум та переказів. Матеріал допоможе структурувати знання про ключові риси характеру славетного отамана.</p>
+            
+            <div class="intro-quote">
+                «Нужда закон міняє», — говорив Сірко, демонструючи свою неперевершену тактичну гнучкість та мудрість.
+            </div>
+        </header>
+
+        <main>
+            <h2>Аналітико-цитатна таблиця</h2>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Риса характеру</th>
+                            <th>Історичний факт або Цитата</th>
+                            <th>Аналіз образу</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Військовий геній</td>
+                            <td><em>«Сірко провів близько 60 битв і не зазнав жодної значної поразки».</em><br>Відома перемога під Дюнкерком (Франція) та постійний захист кордонів від Османської імперії.</td>
+                            <td><span class="analysis-tag">Професіоналізм</span><br>Стратег європейського рівня. Вороги називали його «Урус-шайтаном», визнаючи, що звичайною силою його не здолати.</td>
+                        </tr>
+                        <tr>
+                            <td>Патріотизм та відданість</td>
+                            <td><em>«Рабів до раю не пускають».</em><br>Навіть перебуваючи у засланні в далекому Сибіру, він писав листи царю з проханням повернути його на Січ, щоб боронити Україну.</td>
+                            <td><span class="analysis-tag">Ідейність</span><br>Інтереси рідної землі для нього завжди були вищими за особисті образи чи власний комфорт.</td>
+                        </tr>
+                        <tr>
+                            <td>Містицизм (Характерництво)</td>
+                            <td>Легенди свідчать: <em>«Він міг кулю схопити на льоту, перетворитися на хорта, а його права рука навіть після смерті наводила жах на ворогів».</em></td>
+                            <td><span class="analysis-tag">Фольклор</span><br>Народ наділив Сірка надприродними силами, що свідчить про безмежну повагу та віру в його непереможність.</td>
+                        </tr>
+                        <tr>
+                            <td>Християнське милосердя</td>
+                            <td>Історія про звільнення невільників у Криму: Сірко відпустив тисячі людей, давши їм вибір — повертатися додому чи залишитися.</td>
+                            <td><span class="analysis-tag">Гуманізм</span><br>Він воював не заради вбивства, а заради визволення. Проте був суворим до віровідступників.</td>
+                        </tr>
+                        <tr>
+                            <td>Аскетизм та безкорисливість</td>
+                            <td>Історичні свідчення вказують, що Сірко жив у звичайному курені, їв разом з козаками і значну частину здобичі жертвував на храми.</td>
+                            <td><span class="analysis-tag">Скромність</span><br>Влада не зіпсувала його. Він залишався "батьком" для козаків, рівним серед рівних.</td>
+                        </tr>
+                        <tr>
+                            <td>Гострий розум та гумор</td>
+                            <td>Легендарний <em>«Лист запорожців турецькому султану»</em>. Хоча це колективна творчість, дух цього листа — це дух самого Сірка.</td>
+                            <td><span class="analysis-tag">Життєлюбність</span><br>Сміх був зброєю козаків проти страху смерті. Сірко вмів підняти бойовий дух влучним словом.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h2>Висновки</h2>
+                <p>Іван Сірко постає перед нами як постать титанічного масштабу. Він поєднує в собі риси талановитого полководця, глибоко віруючої людини та міфічного героя. Його життя — це приклад служіння ідеї свободи, який залишається актуальним крізь століття.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Довідковий матеріал з історії України. Створено для навчальних цілей.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
